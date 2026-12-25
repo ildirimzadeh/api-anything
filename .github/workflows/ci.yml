@@ -90,8 +90,8 @@ jobs:
       - run: >-
           node -e "require('playwright-core').chromium.launch({ channel: 'chrome', timeout: 120000 }).then((b) => b.close())"
       # Four files at once leave the four cores some room; with five or six, waits inside tests ran out.
-      # The first part gives up 60 s of tests, four files at a time, for the 15 s or so that its two other steps take.
-      - run: node --import tsx test/shard.ts ${{ matrix.shard }}/8 --concurrency 4 --reserve 60
+      # The first part gives up 100 s of tests, four files at a time, for the 25 s that its two other steps take.
+      - run: node --import tsx test/shard.ts ${{ matrix.shard }}/8 --concurrency 4 --reserve 100
         env:
           REQUIRE_BROWSER: "1"
       - run: npm run smoke:pack
